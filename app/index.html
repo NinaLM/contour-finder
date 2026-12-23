@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf6f2">
+<title>找到你自己的修容位置</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <h1>找到你自己的修容位置</h1>
+    <p class="sub">照片和视频只在你的手机上处理，不会上传</p>
+  </header>
+
+  <section id="guide" class="card">
+    <h2>拍照小指引</h2>
+    <ul class="tips">
+      <li>头发全部扎起来，露出额头和耳朵</li>
+      <li>正对窗户，光线均匀</li>
+      <li>纯色背景，不戴眼镜</li>
+      <li>表情放松、正视镜头，不要歪头</li>
+    </ul>
+  </section>
+
+  <section id="pick" class="pick">
+    <label class="btn primary big" for="file">选择或拍摄素颜正脸照</label>
+    <input id="file" type="file" accept="image/*" hidden>
+    <p id="modelStatus" class="status small">模型准备中…</p>
+  </section>
+
+  <section id="loading" class="loading" hidden>
+    <div class="spinner"></div>
+    <p id="loadingText">正在分析…</p>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+
+  <section id="result" hidden>
+    <div class="hero">
+      <p class="eyebrow">面部诊断</p>
+      <h2 id="shape"></h2>
+      <p id="focus"></p>
+    </div>
+    <div id="diag" class="card diag"></div>
+    <div id="videoDone" class="card vdone" hidden>
+      <h3>已结合视频</h3>
+      <ul id="videoNotes" class="issues"></ul>
+    </div>
+    <p id="warnings" class="warn" hidden></p>
+
+    <div class="card canvas-card"><canvas id="out"></canvas></div>
+
+    <div class="chips" id="chips" aria-label="图上显示什么">
+      <button type="button" class="chip on" data-layer="matte"><i style="background:#ffd38a"></i>提亮</button>
+      <button type="button" class="chip on" data-layer="contour"><i style="background:#8a5a3c"></i>修容</button>
+      <button type="button" class="chip on" data-layer="blush"><i style="background:#f0607a"></i>腮红</button>
+      <button type="button" class="chip on" data-layer="highlight"><i style="background:#fff"></i>细闪</button>
+      <button type="button" class="chip on" data-layer="outline"><i class="dash"></i>轮廓</button>
+      <button type="button" class="chip on" data-layer="labels">编号</button>
+    </div>
+
+    <section class="card vbox" id="videoBox">
+      <h3 id="videoTitle">加一段视频，判断更准</h3>
+      <p class="vwhy">能分清纹路是真凹还是光线照的，也能找到你真正的苹果肌。</p>
+      <ol class="vsteps">
+        <li><i>1</i>正脸<br>停 2 秒</li>
+        <li><i>2</i>慢慢<br>转向左</li>
+        <li><i>3</i>慢慢<br>转向右</li>
+        <li><i>4</i>回正<br>笑一下</li>
+      </ol>
+      <label class="btn ghost" id="videoPick" for="video">拍摄或选择视频</label>
+      <input id="video" type="file" accept="video/*" hidden>
+      <p class="vtip">10 秒左右，对着窗户，关掉美颜。每个方向转到能看清侧脸就行。</p>
+      <div id="videoRun" hidden>
+        <div class="bar"><span id="videoBar"></span></div>
+        <p id="videoText" class="vtip" role="status"></p>
+      </div>
+      <p id="videoErr" class="error" role="alert" hidden></p>
+    </section>
+
+    <div id="tabsTop"></div>
+    <div class="tabs" id="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="diff" aria-selected="true">你的不同</button>
+      <button type="button" role="tab" data-tab="steps" aria-selected="false">步骤</button>
+      <button type="button" role="tab" data-tab="color" aria-selected="false">颜色</button>
+    </div>
+
+    <div class="panel" id="tab-diff" role="tabpanel">
+      <div class="card">
+        <h3>你和常见画法的不同</h3>
+        <div class="cmp-head"><span>大家都这样画</span><span>你这样画</span></div>
+        <div id="diff"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="tab-steps" role="tabpanel" hidden>
+      <div id="advice"></div>
+    </div>
+
+    <div class="panel" id="tab-color" role="tabpanel" hidden>
+      <p id="tone" class="tone"></p>
+      <p id="toneNote" class="note" hidden></p>
+      <div id="colors" class="colors"></div>
+      <p class="note">屏幕有色差，买之前在下颌线上试一下。</p>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="save" class="btn primary">保存作业图</button>
+      <button type="button" id="again" class="btn ghost">换一张照片</button>
+    </div>
+
+    <div id="saveBox" class="card savebox" hidden>
+      <p class="hint">长按图片保存到相册</p>
+      <img id="saveImg" alt="作业图">
+      <a id="dl" class="btn ghost" download="修容作业图.png">下载图片</a>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
